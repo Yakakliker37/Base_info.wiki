@@ -1,90 +1,89 @@
-`/interface ethernet
+`/interface ethernet`
 
-set [ find default-name=ether1 ] advertise=100M-full,1000M-half,1000M-full mtu=1492 rx-flow-control=on tx-flow-control=on
+`set [ find default-name=ether1 ] advertise=100M-full,1000M-half,1000M-full mtu=1492 rx-flow-control=on tx-flow-control=on`
 
-/interface vlan
+`/interface vlan`
 
-add interface=ether1 name=vlan4001 vlan-id=4001
+`add interface=ether1 name=vlan4001 vlan-id=4001`
 
-/interface pppoe-client
+`/interface pppoe-client`
 
-add add-default-route=yes allow=pap,chap dial-on-demand=yes disabled=no interface=vlan4001 name=FibreAlpha password=password use-peer-dns=yes user=login@adsl3.alphl.btthd.telco
+`add add-default-route=yes allow=pap,chap dial-on-demand=yes disabled=no interface=vlan4001 name=FibreAlpha password=password use-peer-dns=yes user=login@adsl3.alphl.btthd.telco`
 
-/interface list
+`/interface list`
 
-add name=WAN
+`add name=WAN`
 
-add name=LAN
+`add name=LAN`
 
-/interface wireless security-profiles
+`/interface wireless security-profiles`
 
-set [ find default=yes ] supplicant-identity=MikroTik
+`set [ find default=yes ] supplicant-identity=MikroTik`
 
-/ip pool
+`/ip pool`
 
-add name=dhcp ranges=192.168.0.110-192.168.0.253
+`add name=dhcp ranges=192.168.0.110-192.168.0.253`
 
-/ip dhcp-server
+`/ip dhcp-server`
 
-add address-pool=dhcp disabled=no interface=ether2 lease-time=23h59m59s name=DHCP
+`add address-pool=dhcp disabled=no interface=ether2 lease-time=23h59m59s name=DHCP`
 
-/interface bridge port
+`/interface bridge port`
 
-add interface=ether4
+`add interface=ether4`
 
-/interface detect-internet
+`/interface detect-internet`
 
-set detect-interface-list=WAN internet-interface-list=WAN
+`set detect-interface-list=WAN internet-interface-list=WAN`
 
-/interface list member
+`/interface list member`
 
-add interface=FibreAlpha list=WAN
+`add interface=FibreAlpha list=WAN`
 
-add interface=ether2 list=LAN
+`add interface=ether2 list=LAN`
 
-/ip address
+`/ip address`
 
-add address=192.168.0.254/24 interface=ether2 network=192.168.0.0
+`add address=192.168.0.254/24 interface=ether2 network=192.168.0.0`
 
-/ip dhcp-server network
+`/ip dhcp-server network`
 
-add address=192.168.0.0/24 dns-server=192.168.0.254,8.8.8.8,8.8.4.4 gateway=192.168.0.254 netmask=24
+`add address=192.168.0.0/24 dns-server=192.168.0.254,8.8.8.8,8.8.4.4 gateway=192.168.0.254 netmask=24`
 
-/ip dns
+`/ip dns`
 
-set allow-remote-requests=yes
+`set allow-remote-requests=yes`
 
-/ip firewall nat
+`/ip firewall nat`
 
-add action=masquerade chain=srcnat src-address=192.168.0.0/24
+`add action=masquerade chain=srcnat src-address=192.168.0.0/24`
 
-/ip firewall service-port
+`/ip firewall service-port`
 
-set sip disabled=yes
+`set sip disabled=yes`
 
-/ip smb
+`/ip smb`
 
-set domain=Router
+`set domain=Router`
 
-/system clock
+`/system clock`
 
-set time-zone-name=Europe/Paris
+`set time-zone-name=Europe/Paris`
 
-/system package update
+`/system package update`
 
-set channel=long-term
+`set channel=long-term`
 
-/tool graphing interface
+`/tool graphing interface`
 
-add interface=FibreAlpha
+`add interface=FibreAlpha`
 
-add interface=ether1
+`add interface=ether1`
 
-add interface=ether2
+`add interface=ether2`
 
-/tool traffic-monitor
+`/tool traffic-monitor`
 
-add disabled=yes interface=FibreAlpha name=PPOE
+`add disabled=yes interface=FibreAlpha name=PPOE`
 
-add disabled=yes interface=ether1 name=ETH1
-`
+`add disabled=yes interface=ether1 name=ETH1`
