@@ -6,3 +6,4 @@ Welcome to the Base_info wiki!
 
 [Stormshield](https://github.com/Yakakliker37/Base_info/wiki/Stormshield)
 
+[Mikrotik](https://github.com/Yakakliker37/Base_info/wiki/Mikrotik)
