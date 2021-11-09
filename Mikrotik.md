@@ -3,3 +3,5 @@
 [Mikrotik client PPPOE FTTH Bouygues](https://github.com/Yakakliker37/Base_info/wiki/Configuration-Mikrotik-client-PPPOE-FTTH-Bouygues)
 
 [Configuration adresse IP](https://github.com/Yakakliker37/Base_info/wiki/Mikrotik-:-Configuration-adresse-IP)
+
+[Configuration du NAT](https://github.com/Yakakliker37/Base_info/wiki/Mikrotik-:-Configuration-du-NAT)
