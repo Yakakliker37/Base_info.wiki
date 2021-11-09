@@ -1,6 +1,4 @@
-`[Comasys@MikroTik] > export
-
-/interface ethernet
+`/interface ethernet
 
 set [ find default-name=ether1 ] advertise=100M-full,1000M-half,1000M-full mtu=1492 rx-flow-control=on tx-flow-control=on
 
