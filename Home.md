@@ -1,4 +1,4 @@
-Welcome to the Base_info wiki!
+Bienvenue sur le Wiki Yakakliker.
 
 [Postfix](https://github.com/Yakakliker37/Base_info/wiki/Postfix)
 
