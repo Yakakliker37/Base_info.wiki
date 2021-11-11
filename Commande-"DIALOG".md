@@ -319,8 +319,85 @@ case $retval in
     ;;
 esac
 ```
+7.  Exemple de "Radiobox" :
 
-7.  
+```
+#! /bin/sh
+# $Id: infobox,v 1.8 2010/01/13 10:20:03 tom Exp $
+
+## Les variables :
+
+: ${DIALOG=dialog}
+
+: ${DIALOG_OK=0}
+: ${DIALOG_CANCEL=1}
+: ${DIALOG_HELP=2}
+: ${DIALOG_EXTRA=3}
+: ${DIALOG_ITEM_HELP=4}
+: ${DIALOG_ESC=255}
+
+: ${SIG_NONE=0}
+: ${SIG_HUP=1}
+: ${SIG_INT=2}
+: ${SIG_QUIT=3}
+: ${SIG_KILL=9}
+: ${SIG_TERM=15}
+
+## Les fichiers temporaires
+
+tempfile=`(tempfile) 2>/dev/null` || tempfile=/tmp/test$$
+trap "rm -f $tempfile" 0 $SIG_NONE $SIG_HUP $SIG_INT $SIG_QUIT $SIG_TERM
+
+## Le code Radiobox
+
+$DIALOG --backtitle "No Such Organization" \
+	--title "RADIOLIST BOX" --clear "$@" \
+        --radiolist "Hi, this is a radiolist box. You can use this to \n\
+present a list of choices which can be turned on or \n\
+off. If there are more items than can fit on the \n\
+screen, the list will be scrolled. You can use the \n\
+UP/DOWN arrow keys, the first letter of the choice as a \n\
+hot key, or the number keys 1-9 to choose an option. \n\
+Press SPACE to toggle an option on/off. \n\n\
+  Which of the following are fruits?" 20 61 5 \
+        "Apple"  "It's an apple." off \
+        "Dog"    "No, that's not my dog." ON \
+        "Orange" "Yeah, that's juicy." off \
+        "Chicken"    "Normally not a pet." off \
+        "Cat"    "No, never put a dog and a cat together!" off \
+        "Fish"   "Cats like fish." off \
+        "Lemon"  "You know how it tastes." off 2> $tempfile
+
+retval=$?
+
+
+
+## Application de la réponse
+
+case $retval in
+  $DIALOG_OK)
+    echo "Result: `cat $tempfile`";;
+  $DIALOG_CANCEL)
+    echo "Cancel pressed.";;
+  $DIALOG_HELP)
+    echo "Help pressed: `cat $tempfile`";;
+  $DIALOG_EXTRA)
+    echo "Extra button pressed.";;
+  $DIALOG_ITEM_HELP)
+    echo "Item-help button pressed: `cat $tempfile`";;
+  $DIALOG_ESC)
+    if test -s $tempfile ; then
+      cat $tempfile
+    else
+      echo "ESC pressed."
+    fi
+    ;;
+esac
+```
+
+8.  
+
+
 
 
 
