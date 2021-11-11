@@ -1,0 +1,114 @@
+- **Liens :** 
+
+[https://help.highbond.com/helpdocs/analytics/142/scripting-guide/fr/Content/lang_ref/commands/r_dialog.htm](https://help.highbond.com/helpdocs/analytics/142/scripting-guide/fr/Content/lang_ref/commands/r_dialog.htm)
+
+
+[Man page](http://www.delafond.org/traducmanfr/man/man1/dialog.1.html)
+
+
+- **Exemples :**
+
+Quelques exemples dans le dossier :
+
+`/usr/share/doc/dialog/examples`
+
+
+1. Exemple Message box "Hello World" :
+
+`dialog --title "Hello" --msgbox "Hello world" 0 0`
+
+2. Exemple Info box avec compte à rebours de 10s :
+
+```
+#! /bin/sh
+# $Id: infobox,v 1.8 2010/01/13 10:20:03 tom Exp $
+
+#. ./setup-vars
+
+left=10
+unit="seconds"
+while test $left != 0
+do
+
+dialog --sleep 1 \
+	--title "INFO BOX" "$@" \
+        --infobox "Hi, this is an information box. It is
+different from a message box: it will
+not pause waiting for input after displaying
+the message. The pause here is only introduced
+by the sleep command within dialog.
+You have $left $unit to read this..." 10 52
+left=`expr $left - 1`
+test $left = 1 && unit="second"
+done
+```
+
+3. Exemple de menu "OUI/NON" :
+
+```
+#! /bin/sh
+# $Id: infobox,v 1.8 2010/01/13 10:20:03 tom Exp $
+
+## Les variables :
+
+: ${DIALOG=dialog}
+
+: ${DIALOG_OK=0}
+: ${DIALOG_CANCEL=1}
+: ${DIALOG_HELP=2}
+: ${DIALOG_EXTRA=3}
+: ${DIALOG_ITEM_HELP=4}
+: ${DIALOG_ESC=255}
+
+: ${SIG_NONE=0}
+: ${SIG_HUP=1}
+: ${SIG_INT=2}
+: ${SIG_QUIT=3}
+: ${SIG_KILL=9}
+: ${SIG_TERM=15}
+
+## Le code Oui/Non
+
+DIALOG_ERROR=254
+export DIALOG_ERROR
+
+$DIALOG --title "YES/NO BOX" --clear "$@" \
+        --yesno "Hi, this is a yes/no dialog box. You can use this to ask \
+                 questions that have an answer of either yes or no. \
+                 BTW, do you notice that long lines will be automatically \
+                 wrapped around so that they can fit in the box? You can \
+                 also control line breaking explicitly by inserting \
+                 'backslash n' at any place you like, but in this case, \
+                 auto wrap around will be disabled and you will have to \
+                 control line breaking yourself." 15 61
+
+retval=$?
+
+## Application de la réponse
+
+case $retval in
+  $DIALOG_OK)
+    echo "YES";;
+  $DIALOG_CANCEL)
+    echo "NO";;
+  $DIALOG_HELP)
+    echo "Help pressed.";;
+  $DIALOG_EXTRA)
+    echo "Extra button pressed.";;
+  $DIALOG_ITEM_HELP)
+    echo "Item-help button pressed.";;
+  $DIALOG_ERROR)
+    echo "ERROR!";;
+  $DIALOG_ESC)
+    echo "ESC pressed.";;
+esac
+```
+
+4. 
+
+
+
+
+
+
+
