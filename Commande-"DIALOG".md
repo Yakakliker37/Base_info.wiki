@@ -171,7 +171,80 @@ case $retval in
 esac
 ```
 
-5. 
+5. Exemple de "Menu box" :
+
+```
+#! /bin/sh
+# $Id: infobox,v 1.8 2010/01/13 10:20:03 tom Exp $
+
+## Les variables :
+
+: ${DIALOG=dialog}
+
+: ${DIALOG_OK=0}
+: ${DIALOG_CANCEL=1}
+: ${DIALOG_HELP=2}
+: ${DIALOG_EXTRA=3}
+: ${DIALOG_ITEM_HELP=4}
+: ${DIALOG_ESC=255}
+
+: ${SIG_NONE=0}
+: ${SIG_HUP=1}
+: ${SIG_INT=2}
+: ${SIG_QUIT=3}
+: ${SIG_KILL=9}
+: ${SIG_TERM=15}
+
+## Les fichiers temporaires
+
+tempfile=`(tempfile) 2>/dev/null` || tempfile=/tmp/test$$
+trap "rm -f $tempfile" 0 $SIG_NONE $SIG_HUP $SIG_INT $SIG_QUIT $SIG_TERM
+
+## Le code Menubox
+
+$DIALOG --clear --title "MENU BOX" "$@" \
+        --menu "Hi, this is a menu box. You can use this to \n\
+present a list of choices for the user to \n\
+choose. If there are more items than can fit \n\
+on the screen, the menu will be scrolled. \n\
+You can use the UP/DOWN arrow keys, the first \n\
+letter of the choice as a hot key, or the \n\
+number keys 1-9 to choose an option.\n\
+Try it now!\n\n\
+          Choose the OS you like:" 20 51 4 \
+        "Linux"  "The Great Unix Clone for 386/486" \
+        "NetBSD" "Another free Unix Clone for 386/486" \
+        "OS/2" "IBM OS/2" \
+        "WIN NT" "Microsoft Windows NT" \
+        "PCDOS"  "IBM PC DOS" \
+        "MSDOS"  "Microsoft DOS" 2> $tempfile
+
+retval=$?
+
+## Application de la réponse
+
+case $retval in
+  $DIALOG_OK)
+    echo "Result: `cat $tempfile`";;
+  $DIALOG_CANCEL)
+    echo "Cancel pressed.";;
+  $DIALOG_HELP)
+    echo "Help pressed: `cat $tempfile`";;
+  $DIALOG_EXTRA)
+    echo "Extra button pressed.";;
+  $DIALOG_ITEM_HELP)
+    echo "Item-help button pressed: `cat $tempfile`";;
+  $DIALOG_ESC)
+    if test -s $tempfile ; then
+      cat $tempfile
+    else
+      echo "ESC pressed."
+    fi
+    ;;
+esac
+```
+
+6. 
 
 
 
