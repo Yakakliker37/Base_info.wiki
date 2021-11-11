@@ -2,8 +2,12 @@
 
 [https://help.highbond.com/helpdocs/analytics/142/scripting-guide/fr/Content/lang_ref/commands/r_dialog.htm](https://help.highbond.com/helpdocs/analytics/142/scripting-guide/fr/Content/lang_ref/commands/r_dialog.htm)
 
+[https://lea-linux.org/documentations/Dev-dialog](https://lea-linux.org/documentations/Dev-dialog)
+
 
 [Man page](http://www.delafond.org/traducmanfr/man/man1/dialog.1.html)
+
+
 
 
 - **Exemples :**
