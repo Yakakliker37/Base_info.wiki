@@ -8,6 +8,10 @@
 [Man page](http://www.delafond.org/traducmanfr/man/man1/dialog.1.html)
 
 
+- **Remarques :**
+
+Sur Ubuntu desktop, cette commande peut être remplacée par "gdialog" qui affiche une fenêtre plus sympa.
+
 
 
 - **Exemples :**
