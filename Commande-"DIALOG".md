@@ -10,7 +10,7 @@
 
 - **Remarques :**
 
-Sur Ubuntu desktop, cette commande peut être remplacée par "gdialog" qui affiche une fenêtre plus sympa.
+Sur Ubuntu desktop, cette commande peut être remplacée par "gdialog" ou "whiptail" qui affichent une fenêtre plus sympa.
 
 
 
