@@ -7,3 +7,5 @@ Bienvenue sur le Wiki Yakakliker.
 [Stormshield](https://github.com/Yakakliker37/Base_info/wiki/Stormshield)
 
 [Mikrotik](https://github.com/Yakakliker37/Base_info/wiki/Mikrotik)
+
+[Scripting](https://github.com/Yakakliker37/Base_info/wiki/Scripting)
