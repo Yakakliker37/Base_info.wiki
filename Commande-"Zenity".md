@@ -1,3 +1,12 @@
+# Liens 
+
+[https://wiki.visionduweb.fr/index.php/Programmation_GNU_Linux_Zenity](https://wiki.visionduweb.fr/index.php/Programmation_GNU_Linux_Zenity)
+
+[https://doc.ubuntu-fr.org/zenity](https://doc.ubuntu-fr.org/zenity)
+
+[https://funprojects.blog/2021/01/25/zenity-command-line-dialogs/](https://funprojects.blog/2021/01/25/zenity-command-line-dialogs/)
+
+
 
 # Choix
 `#! /bin/bash`
