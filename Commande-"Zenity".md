@@ -24,24 +24,25 @@
 
 # Menu cliquable
 
-`#!/bin/bash
-file=$(zenity --width=360 --height=320 --list --title "Menu" --text "Ouvrir un lien." --column Fichiers "Vision du web" "Lien1" "Lien2" "Lien3")
+`#!/bin/bash`
+`file=$(zenity --width=360 --height=320 --list --title "Menu" --text "Ouvrir un lien." --column Fichiers "Vision du web" "Lien1" "Lien2" "Lien3")`
 
-if [ "$file" = "Vision du web" ]; then
-   xdg-open https://www.visionduweb.eu
+`if [ "$file" = "Vision du web" ]; then`
+   `xdg-open https://www.visionduweb.eu`
 
-elif [ "$file" = "Lien1" ]; then
-   xdg-open /home/USER/Dossier/fichier.ext
+`elif [ "$file" = "Lien1" ]; then`
+   `xdg-open /home/USER/Dossier/fichier.ext`
 
-elif [ "$file" = "Lien2" ]; then
-   xdg-open /home/USER/Dossier/fichier.odt
+`elif [ "$file" = "Lien2" ]; then`
+   `xdg-open /home/USER/Dossier/fichier.odt`
 
-elif [ "$file" = "Lien3" ]; then
-   xdg-open /home/franck/
+`elif [ "$file" = "Lien3" ]; then`
+   `xdg-open /home/franck/`
 
-else
-   exit 0
+`else`
+   `exit 0`
 
-fi`
+`fi`
+
 
 
