@@ -37,4 +37,4 @@ if ($VAR01 --title "Redémarrage du service réseau" --yesno "Souhaitez-vous red
 $VAR01 --title "That's all folks !" --msgbox "Service réseau redémarré !" 8 39
 else
 $VAR01 --title "That's all folks !" --msgbox "Fin du programme !" 8 39
-fi
+fi``
