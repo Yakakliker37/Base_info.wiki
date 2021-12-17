@@ -1,6 +1,6 @@
 Pour utiliser Expect faire 2 scripts : 
 
-**Exemple**
+**Exemple :**
 
 
 **Script01.sh**
