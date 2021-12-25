@@ -10,6 +10,8 @@
 
 `lvcreate -L 128G -n swap pve /dev/nvme0n1`
 
+`mkswap /dev/pve/swap`
+
 `swapon -va`
 
 
